@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-t="sage"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميعاد | وقتك وأذكارك بهدوء</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f775d">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ميعاد">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--soft:#e9eee7;--text:#25332a;--acc:#4f775d;--line:#dce3d9}
+[data-t=sky]{--bg:#f2f6f9;--soft:#e6eff5;--text:#1e2d3a;--acc:#3d7599;--line:#d6e2eb}
+[data-t=beige]{--bg:#f7f3ed;--card:#fffdf9;--soft:#eee6da;--text:#3b3126;--acc:#8a6a45;--line:#e4dacb}
+[data-t=royal]{--bg:#f6f3fa;--soft:#ebe5f4;--text:#2b2338;--acc:#6b4fa0;--line:#ddd3ea}
+[data-t=night]{--bg:#14191e;--card:#1d242b;--soft:#263038;--text:#e6ecee;--acc:#4f8a6a;--line:#2d3842}
+[data-t=gold]{--bg:#12201a;--card:#192f26;--soft:#213c30;--text:#f1e9d2;--acc:#a8861f;--line:#2f4a3b}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+main,header{max-width:720px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center}
+section,.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+button,select,input{font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 14px;max-width:100%}
+button{cursor:pointer;font-weight:700}.a{background:var(--acc);color:#fff}.w{width:100%;margin-top:8px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.g>*{background:var(--soft);border-radius:12px;padding:8px}.g>.a{background:var(--acc)}
+h2,h3{margin:0 0 8px}audio{width:100%;margin-top:8px}#qt{font-size:1.5rem;line-height:2.6;max-height:60vh;overflow:auto;text-align:justify}
+dialog{width:min(95vw,680px);max-height:88vh;border:0;border-radius:18px;padding:14px;background:var(--bg);color:var(--text)}
+.ok{background:#2e7d4f!important;color:#fff}.no{background:#b3413b!important;color:#fff}
+#cap{transition:opacity .45s ease}
+</style></head><body>
+<header><div><h2>🕌 ميعاد</h2><small>وقتك، أذكارك، ومواعيدك بهدوء</small></div><div><button id="ub">دخول</button> <select id="th" aria-label="الألوان"></select></div></header>
+<main>
+<section><h2 id="hi"></h2><div id="cap"></div></section>
+<section><h3 id="ptitle">مواقيت الخرطوم</h3><small id="date"></small><select id="city" class="w" aria-label="المدينة" style="margin:8px 0 4px"></select><small id="pmeth" style="display:block;margin-bottom:8px;opacity:.75">طريقة الحساب: الهيئة المصرية العامة للمساحة (المعتمد في السودان)</small><div class="g" id="pr"></div></section>
+<div class="g" id="cards" style="margin-bottom:12px"></div>
+<section><h3>المصحف الكامل</h3><select id="rc" class="w"></select><select id="su" class="w"></select><button id="pl" class="a w">▶ تشغيل السورة</button><small id="as" style="display:block;margin-top:6px;opacity:.8"></small><audio id="au" controls preload="none"></audio><button id="rd" class="a w">اقرأ السورة</button><div id="qt"></div></section>
+<section><h3>المسبحة</h3><select id="dk"><option>سبحان الله وبحمده</option><option>الحمد لله</option><option>أستغفر الله العظيم</option><option>لا إله إلا الله</option></select><button id="tb" class="a w">0</button><button id="tr">تصفير</button></section>
+<section><h3>المهام والمواعيد</h3><form id="tf"><input id="tt" required placeholder="موعد أو مهمة"> <input id="tm" type="time"> <button class="a">إضافة</button></form><div id="tl"></div></section>
+<section><button id="rm" class="w">فعّل تذكير أذكار الصباح والمساء</button></section>
+<section id="dl-sec">
+  <h3>تنزيل وحفظ «ميعاد»</h3>
+  <small style="display:block;margin-bottom:8px;opacity:.8">يمكنك تنزيل الموقع كملف جاهز على جهازك أو حفظ ملفات المشروع:</small>
+  <div class="g">
+    <button id="dlHtml" class="a">⬇ تنزيل الموقع<br><small>(HTML)</small></button>
+    <button id="dlCss">⬇ تنزيل التنسيق<br><small>(CSS)</small></button>
+    <button id="dlJs">⬇ تنزيل الجافا<br><small>(JS)</small></button>
+    <button id="dlManifest">⬇ ملف التطبيق<br><small>(manifest.json)</small></button>
+    <button id="dlGuide" style="grid-column:span 2">📱 طريقة التثبيت<br><small>(APK / هاتف)</small></button>
+  </div>
+</section>
+<section id="pod-sec">
+  <h3>🎙️ البودكاست المختار</h3>
+  <select id="podSelect" class="w" style="margin-bottom:8px">
+    <option value="pJ0auP7dbcY">كيف تنجح العلاقات — ياسر الحزيمي (فنجان)</option>
+    <option value="Pfj4niPP0DY">كيف يمكن فهمك للقرآن أن يغيّر حياتك بالكامل؟ — د. نايف بن نهار (بدون ورق)</option>
+    <option value="ZWraKKwNfpE">كيف نصل إلى القلب السليم؟ — د. أحمد العربي (بدون ورق)</option>
+  </select>
+  <small id="podDesc" style="display:block;margin-bottom:8px;opacity:.8">ياسر الحزيمي — بودكاست فنجان</small>
+  <div class="g" style="grid-template-columns:1fr 1fr">
+    <button id="podAudio" class="a">🎧 تشغيل صوتي</button>
+    <button id="podVideo">🎬 تشغيل فيديو</button>
+  </div>
+  <small id="podStatus" style="display:block;margin-top:6px;opacity:.8">اختر الحلقة ثم صوتي أو فيديو لبدء التشغيل</small>
+  <div id="podPlayer" style="margin-top:8px;display:none">
+    <iframe width="100%" height="200" style="border:0;border-radius:12px" src="" id="podFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="بودكاست ميعاد"></iframe>
+  </div>
+  <a id="podLink" href="https://www.youtube.com/watch?v=pJ0auP7dbcY" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;font-size:.85rem;color:var(--acc);text-decoration:none;font-weight:700">↗ فتح الحلقة مباشرة في يوتيوب</a>
+</section>
+
+<center>إعداد: عمر النذير <span style="opacity:.45;margin:0 8px">•</span> استضافة وتحسين: محمد نور</center>
+</main>
+<dialog id="dg"><button id="x">إغلاق ✕</button><h3 id="mt"></h3><div id="mb"></div></dialog>
+<script>
+// الأحاديث من الصحيحين فقط: متفق عليه = البخاري ومسلم
+const HADITH=`إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى|متفق عليه
+خيركم من تعلم القرآن وعلمه|البخاري
+الطهور شطر الإيمان|مسلم
+الدين النصيحة|مسلم
+لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه|متفق عليه
+من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت|متفق عليه
+لا تغضب|البخاري
+المسلم من سلم المسلمون من لسانه ويده|متفق عليه
+آية المنافق ثلاث: إذا حدث كذب، وإذا وعد أخلف، وإذا اؤتمن خان|متفق عليه
+الكلمة الطيبة صدقة|متفق عليه
+من لا يرحم لا يرحم|متفق عليه
+يسروا ولا تعسروا، وبشروا ولا تنفروا|متفق عليه
+أحب الأعمال إلى الله أدومها وإن قل|متفق عليه
+الحياء لا يأتي إلا بخير|متفق عليه
+ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند الغضب|متفق عليه
+من يرد الله به خيراً يفقهه في الدين|متفق عليه
+المؤمن للمؤمن كالبنيان يشد بعضه بعضاً|متفق عليه
+لا يدخل الجنة قاطع رحم|متفق عليه
+كل معروف صدقة|متفق عليه
+اتقوا النار ولو بشق تمرة|متفق عليه
+نعمتان مغبون فيهما كثير من الناس: الصحة والفراغ|البخاري
+إن الله رفيق يحب الرفق في الأمر كله|متفق عليه
+من غشنا فليس منا|مسلم
+الدنيا سجن المؤمن وجنة الكافر|مسلم
+لا تحاسدوا ولا تباغضوا ولا تدابروا وكونوا عباد الله إخواناً|متفق عليه
+إن الله لا ينظر إلى صوركم وأموالكم ولكن ينظر إلى قلوبكم وأعمالكم|مسلم
+من دل على خير فله مثل أجر فاعله|مسلم
+كفى بالمرء كذباً أن يحدث بكل ما سمع|مسلم
+من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة من كرب يوم القيامة|مسلم
+إذا مات الإنسان انقطع عنه عمله إلا من ثلاث: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له|مسلم
+بني الإسلام على خمس|متفق عليه
+المرء مع من أحب|متفق عليه
+من صام رمضان إيماناً واحتساباً غفر له ما تقدم من ذنبه|متفق عليه
+من قام ليلة القدر إيماناً واحتساباً غفر له ما تقدم من ذنبه|متفق عليه
+الصلوات الخمس والجمعة إلى الجمعة ورمضان إلى رمضان مكفرات ما بينهن إذا اجتنب الكبائر|مسلم
+أرأيتم لو أن نهراً ببابِ أحدكم يغتسل فيه كل يوم خمساً هل يبقى من درنه شيء؟ قالوا: لا. قال: فذلك مثل الصلوات الخمس يمحو الله بهن الخطايا|متفق عليه
+بين الرجل وبين الشرك والكفر ترك الصلاة|مسلم
+من بنى لله مسجداً بنى الله له مثله في الجنة|متفق عليه
+من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة|مسلم
+اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه|مسلم
+الماهر بالقرآن مع السفرة الكرام البررة|متفق عليه
+كلمتان خفيفتان على اللسان ثقيلتان في الميزان حبيبتان إلى الرحمن: سبحان الله وبحمده سبحان الله العظيم|متفق عليه
+لأن أقول سبحان الله والحمد لله ولا إله إلا الله والله أكبر أحب إلي مما طلعت عليه الشمس|مسلم
+من قال سبحان الله وبحمده في يوم مائة مرة حطت خطاياه وإن كانت مثل زبد البحر|متفق عليه
+من كان في حاجة أخيه كان الله في حاجته|متفق عليه
+المسلم أخو المسلم لا يظلمه ولا يسلمه|متفق عليه
+إياكم والظن فإن الظن أكذب الحديث|متفق عليه
+عليكم بالصدق فإن الصدق يهدي إلى البر وإن البر يهدي إلى الجنة|متفق عليه
+من أحب أن يبسط له في رزقه وينسأ له في أثره فليصل رحمه|متفق عليه
+أنا وكافل اليتيم في الجنة هكذا وأشار بالسبابة والوسطى|البخاري
+ما نقصت صدقة من مال|مسلم
+عجباً لأمر المؤمن إن أمره كله خير، وليس ذلك لأحد إلا للمؤمن: إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له|مسلم
+ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم حتى الشوكة يشاكها إلا كفر الله بها من خطاياه|متفق عليه
+المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف وفي كل خير|مسلم
+احرص على ما ينفعك واستعن بالله ولا تعجز|مسلم
+من كان يؤمن بالله واليوم الآخر فليكرم ضيفه|متفق عليه
+من كان يؤمن بالله واليوم الآخر فليحسن إلى جاره|متفق عليه
+إذا مرض العبد أو سافر كتب له مثل ما كان يعمل مقيماً صحيحاً|البخاري
+ما من مسلم يغرس غرساً أو يزرع زرعاً فيأكل منه طير أو إنسان أو بهيمة إلا كان له به صدقة|متفق عليه
+من رأى منكم منكراً فليغيره بيده، فإن لم يستطع فبلسانه، فإن لم يستطع فبقلبه وذلك أضعف الإيمان|مسلم
+لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجه طلق|مسلم
+البر حسن الخلق، والإثم ما حاك في صدرك وكرهت أن يطلع عليه الناس|مسلم
+من صلى البردين دخل الجنة|متفق عليه
+من صلى الصبح فهو في ذمة الله|مسلم
+أفضل الصلاة بعد الفريضة صلاة الليل|مسلم
+من توضأ فأحسن الوضوء خرجت خطاياه من جسده حتى تخرج من تحت أظفاره|مسلم
+إن أمتي يدعون يوم القيامة غراً محجلين من آثار الوضوء|متفق عليه
+من غدا إلى المسجد أو راح أعد الله له في الجنة نزلاً كلما غدا أو راح|متفق عليه
+صلاة الجماعة أفضل من صلاة الفذ بسبع وعشرين درجة|متفق عليه
+أقرب ما يكون العبد من ربه وهو ساجد فأكثروا الدعاء|مسلم
+من قال لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، في يوم مائة مرة كانت له عدل عشر رقاب|متفق عليه
+من تصدق بعدل تمرة من كسب طيب فإن الله يقبلها بيمينه|متفق عليه
+إن الله كتب الحسنات والسيئات ثم بين ذلك، فمن هم بحسنة فلم يعملها كتبها الله عنده حسنة كاملة|متفق عليه`.split('\n');
+const PROPHETS_A=`آدم|أول البشر، خلقه الله بيده وعلمه الأسماء كلها وأسجد له الملائكة، ثم تاب عليه بعد أن أكل من الشجرة.
+إدريس|وصفه القرآن بأنه صديق نبي، ورفعه الله مكاناً علياً.
+نوح|دعا قومه ليلاً ونهاراً قرابة ألف سنة، ثم أمره الله ببناء السفينة فنجا من آمن معه.
+هود|أرسل إلى قوم عاد أصحاب القوة، فكذبوه فأهلكهم الله بريح صرصر عاتية.
+صالح|أرسل إلى ثمود، وكانت آيته ناقة الله، فعقروها فأخذتهم الصيحة.
+إبراهيم|خليل الله، كسر الأصنام فألقي في النار، فجعلها الله برداً وسلاماً.
+لوط|دعا قومه إلى ترك الفاحشة، فنجاه الله وأهله إلا امرأته.
+إسماعيل|صبر حين أمر أبوه بذبحه، فافتداه الله بذبح عظيم، وبنى الكعبة مع أبيه.
+إسحاق|بشرت به الملائكة إبراهيم وسارة على كبر السن.
+يعقوب|صبر صبراً جميلاً على فقد يوسف حتى ردّه الله إليه.
+يوسف|ألقي في البئر وبيع وسجن ظلماً، ثم صار على خزائن مصر وعفا عن إخوته.
+أيوب|ابتلي في ماله وجسده فصبر، فكشف الله ضره ورد عليه أهله.
+شعيب|خطيب الأنبياء، دعا أهل مدين إلى الوفاء بالكيل والميزان.
+موسى|كلمه الله تكليماً، ونجى الله به بني إسرائيل وأغرق فرعون.
+هارون|كان وزير أخيه موسى ومعينه في الدعوة، وأفصح منه لساناً.
+ذو الكفل|ذكره الله في القرآن مع الصابرين والأخيار.
+داود|آتاه الله الزبور، وألان له الحديد، وكان يسبح معه الجبال.
+سليمان|سخر الله له الريح والجن، وعلمه منطق الطير.
+إلياس|دعا قومه إلى ترك عبادة الصنم بعل وعبادة الله وحده.
+اليسع|ذكره الله في القرآن ضمن المفضلين على العالمين.
+يونس|ذهب مغاضباً فالتقمه الحوت، فنادى في الظلمات: لا إله إلا أنت سبحانك، فنجاه الله.
+زكريا|دعا ربه خفية على كبر سنه، فرزقه الله يحيى.
+يحيى|آتاه الله الحكم صبياً، وكان براً بوالديه تقياً.
+عيسى|ولد من مريم بلا أب، وتكلم في المهد، وأيده الله بالمعجزات.`.split('\n');
+const PROPHETS_B=`قصة نوح مع السفينة|بنى السفينة وقومه يسخرون منه، ثم جاء الطوفان فركب فيها من آمن وأغرق الله الكافرين.
+قصة إبراهيم والنار|ألقاه قومه في النار فقال الله: يا نار كوني برداً وسلاماً على إبراهيم.
+قصة الذبح العظيم|رأى إبراهيم في المنام أنه يذبح ابنه فسلم الاثنان لأمر الله، ففداه الله بكبش.
+قصة بناء الكعبة|رفع إبراهيم وإسماعيل قواعد البيت وهما يقولان: ربنا تقبل منا إنك أنت السميع العليم.
+قصة هاجر وزمزم|تركها إبراهيم بوادٍ غير ذي زرع بأمر الله، فسعت بين الصفا والمروة ففجر الله لها زمزم.
+قصة يوسف والرؤيا|رأى أحد عشر كوكباً والشمس والقمر ساجدين له، فتحققت رؤياه بعد سنين طويلة.
+قصة يوسف والعفة|راودته امرأة العزيز فقال: معاذ الله، ففضل السجن على المعصية.
+قصة يوسف وتأويل الرؤيا|فسر رؤيا الملك بسبع سنين خصبة وسبع شداد، فجعله الملك على خزائن الأرض.
+قصة موسى والطفولة|ألقته أمه في اليم بوحي من الله، فالتقطه آل فرعون وربي في قصره.
+قصة موسى ومدين|فر من مصر وسقى لابنتي الرجل الصالح، ثم عمل عنده سنين.
+قصة موسى والعصا|ألقى عصاه فإذا هي حية تسعى، فكانت آية أمام فرعون وسحرته.
+قصة موسى وشق البحر|ضرب البحر بعصاه فانفلق فكان كل فرق كالطود العظيم ونجا بنو إسرائيل.
+قصة موسى والخضر|رحل موسى لطلب العلم فصحب الخضر، فعلمه أن لله حكمة فيما يخفى علينا.
+قصة أصحاب السبت|نهوا عن الصيد يوم السبت فاحتالوا فمسخهم الله قردة.
+قصة داود وجالوت|قتل الفتى داود الجبار جالوت بحجر، فآتاه الله الملك والحكمة.
+قصة سليمان والنملة|سمع نملة تحذر قومها فتبسم ضاحكاً وشكر الله على نعمته.
+قصة سليمان وبلقيس|أرسل إليها كتاباً فأسلمت لله رب العالمين بعد أن رأت آياته.
+قصة سليمان والهدهد|جاءه الهدهد بخبر سبأ فكان سبباً في هداية قوم.
+قصة يونس والحوت|ظن أن لن نقدر عليه فنادى في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين.
+قصة أيوب والصبر|ابتلي سنين فلم يشتك لغير الله، فقال: أني مسني الضر وأنت أرحم الراحمين.
+قصة زكريا ومريم|كلما دخل عليها المحراب وجد عندها رزقاً، فدعا ربه فوهبه الله يحيى.
+قصة عيسى والمائدة|سأله الحواريون مائدة من السماء فأنزلها الله عليهم.
+قصة أصحاب الأخدود|ثبت الغلام المؤمن حتى آمن الناس بالله، وهي في صحيح مسلم.
+قصة ذي القرنين|ملك صالح بنى السد بين جبلين ليحمي قوماً من يأجوج ومأجوج.
+قصة الإسراء والمعراج|أسري بالنبي محمد ﷺ من المسجد الحرام إلى الأقصى ثم عرج به إلى السماء وفرضت الصلاة.`.split('\n');
+const PROPHETS=[...PROPHETS_A,...PROPHETS_B];
+const SAHABA=`أبو بكر الصديق|صدّق خبر الإسراء فوراً فلقب بالصديق، ورافق النبي ﷺ في الغار وقال له النبي: لا تحزن إن الله معنا.
+عمر بن الخطاب|كان إسلامه عزاً للمسلمين، واشتهر بعدله وخوفه من الله، وكان يتفقد الرعية ليلاً.
+عثمان بن عفان|جهز جيش العسرة واشترى بئر رومة وجعلها للمسلمين.
+علي بن أبي طالب|نام في فراش النبي ﷺ ليلة الهجرة، وكان من أعلم الصحابة وأشجعهم.
+بلال بن رباح|ثبت تحت العذاب وهو يقول: أحد أحد، فاشتراه أبو بكر وأعتقه، وصار مؤذن النبي ﷺ.
+سلمان الفارسي|رحل من بلاده يبحث عن الحق حتى أسلم، وأشار بحفر الخندق يوم الأحزاب.
+خديجة بنت خويلد|أول من آمن بالنبي ﷺ، وواسته بمالها ونفسها وقالت له: كلا والله لا يخزيك الله أبداً.
+عائشة بنت أبي بكر|حفظت علماً كثيراً عن النبي ﷺ وكان كبار الصحابة يسألونها.
+مصعب بن عمير|ترك نعيم الدنيا ودعا أهل المدينة إلى الإسلام، فكان أول سفير في الإسلام.
+أبو عبيدة بن الجراح|لقبه النبي ﷺ أمين هذه الأمة.
+خالد بن الوليد|لقب بسيف الله المسلول ولم يهزم في معركة بعد إسلامه.
+سعد بن معاذ|اهتز لموته عرش الرحمن، كما جاء في الصحيحين.
+أنس بن مالك|خدم النبي ﷺ عشر سنين، وقال: ما قال لي أف قط.
+عبد الله بن عمر|كان شديد الاتباع للنبي ﷺ، وقال له النبي: نعم الرجل عبد الله لو كان يصلي من الليل، فلم يترك القيام بعدها.
+أبو هريرة|أكثر الصحابة رواية للحديث، وكان يلزم النبي ﷺ على شبع بطنه.
+ثابت بن قيس|لما نزلت آية رفع الصوت خاف على نفسه فبشره النبي ﷺ بالجنة.
+جعفر بن أبي طالب|خطب بين يدي النجاشي فقرأ عليه صدر سورة مريم فأبكاه.
+أسماء بنت أبي بكر|شقت نطاقها نصفين لتربط به طعام الهجرة فلقبت بذات النطاقين.
+أبو ذر الغفاري|اشتهر بصدقه وزهده وكان يقول الحق ولا يخاف.`.split('\n');
+const SAYINGS=`أبو بكر|إن الله قرن وعده بوعيده ليكون العبد راغباً راهباً.
+عمر|حاسبوا أنفسكم قبل أن تحاسبوا، وزنوا أنفسكم قبل أن توزنوا.
+عثمان|لو طهرت قلوبكم ما شبعت من كلام ربكم.
+علي|لا تستوحشوا طريق الحق لقلة سالكيه.
+ابن مسعود|إن للقلوب شهوة وإقبالاً، ولها فترة وإدباراً، فخذوها عند شهوتها وإقبالها.
+معاذ بن جبل|تعلموا العلم فإن تعلمه لله خشية، وطلبه عبادة، ومذاكرته تسبيح.
+أبو الدرداء|تفكر ساعة خير من قيام ليلة.
+ابن عباس|ما من أحد إلا يؤخذ من قوله ويترك إلا النبي ﷺ.`.split('\n');
+// [النص, عدد التكرار, ص=صباح م=مساء، بلا حرف = للاثنين]
+const ADHKAR=[
+['أعوذ بالله من الشيطان الرجيم، اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... (آية الكرسي كاملة تُجلب تلقائياً من القرآن)',1],
+['قل هو الله أحد، وقل أعوذ برب الفلق، وقل أعوذ برب الناس (تُجلب تلقائياً)',3],
+['أصبحنا وأصبح الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده',1,'ص'],
+['أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها',1,'م'],
+['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور',1,'ص'],
+['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير',1,'م'],
+['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت (سيد الاستغفار)',1],
+['اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمداً عبدك ورسولك',4,'ص'],
+['اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمداً عبدك ورسولك',4,'م'],
+['اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت',3],
+['اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت',3],
+['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],
+['رضيت بالله رباً وبالإسلام ديناً وبمحمد ﷺ نبياً',3],
+['يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين',1],
+['حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم',7],
+['أعوذ بكلمات الله التامات من شر ما خلق',3,'م'],
+['سبحان الله وبحمده',100],
+['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',10],
+['أستغفر الله وأتوب إليه',100],
+['اللهم صل وسلم على نبينا محمد',10]];
+const YOUTH_DUAS=[
+'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.',
+'يا مقلب القلوب ثبت قلبي على دينك.',
+'اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال.',
+'رب اشرح لي صدري ويسر لي أمري واحلل عقدة من لساني يفقهوا قولي.',
+'رب زدني علماً.',
+'اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي.',
+'اللهم إني أسألك الهدى والتقى والعفاف والغنى.',
+'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.'];
+// كل سؤال: [السؤال, الصحيحة, خطأ1, خطأ2]
+const BASE=[
+['كم عدد أركان الإسلام؟','خمسة','أربعة','ستة'],
+['كم عدد أركان الإيمان؟','ستة','خمسة','سبعة'],
+['من أول من أسلم من الرجال؟','أبو بكر','عمر','عثمان'],
+['من أول من آمن بالنبي ﷺ؟','خديجة','عائشة','فاطمة'],
+['من مؤذن الرسول ﷺ المشهور؟','بلال','سلمان','أنس'],
+['في أي شهر فرض الصيام؟','رمضان','رجب','شعبان'],
+['من النبي الذي ابتلعه الحوت؟','يونس','نوح','أيوب'],
+['أين نزل الوحي أول مرة؟','غار حراء','غار ثور','المسجد النبوي'],
+['من صاحب فكرة الخندق؟','سلمان الفارسي','خالد بن الوليد','علي'],
+['كم عدد سور القرآن؟','114','112','116'],
+['ما أطول سورة في القرآن؟','البقرة','آل عمران','النساء'],
+['ما أقصر سورة في القرآن؟','الكوثر','الإخلاص','النصر'],
+['من النبي الذي كلمه الله؟','موسى','عيسى','إبراهيم'],
+['من هو خليل الله؟','إبراهيم','موسى','نوح'],
+['من النبي الذي بنى السفينة؟','نوح','هود','صالح'],
+['من النبي الذي أُلقي في البئر؟','يوسف','يونس','يحيى'],
+['من النبي الذي سخرت له الريح؟','سليمان','داود','إدريس'],
+['من هو سيف الله المسلول؟','خالد بن الوليد','حمزة','علي'],
+['كم ركعة في صلاة الفجر؟','ركعتان','ثلاث','أربع'],
+['كم ركعة في صلاة المغرب؟','ثلاث','أربع','ركعتان'],
+['ما اسم الغزوة التي حفر فيها الخندق؟','الأحزاب','بدر','أحد'],
+['في أي مدينة هاجر النبي ﷺ؟','المدينة المنورة','الطائف','الحبشة'],
+['ما اسم أم النبي ﷺ؟','آمنة','حليمة','خديجة'],
+['ما السورة التي تعدل ثلث القرآن؟','الإخلاص','الفلق','الكوثر'],
+['كم عدد الصلوات المفروضة في اليوم؟','خمس','أربع','ست']];
+// مراجعة: إبقاء ما في الصحيحين والقرآن فقط
+const KEEP=['أصبحنا وأصبح','أمسينا وأمسى','اللهم أنت ربي','أعوذ بكلمات','سبحان الله وبحمده','لا إله إلا الله وحده','أستغفر الله'];
+PROPHETS.push('قصة أصحاب الكهف|فتية آمنوا بربهم ففروا بدينهم إلى الكهف، فأنامهم الله ثلاثمائة سنة وتسعاً ثم بعثهم آية للناس.');
+ADHKAR.splice(0,ADHKAR.length,...ADHKAR.filter(a=>KEEP.some(k=>a[0].startsWith(k))));
+ADHKAR.forEach(a=>{if(a[0].startsWith('لا إله'))a[1]=100});
+YOUTH_DUAS.splice(0,2);
+
+const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),box=h=>`<div class="box">${h}</div>`;
+function show(t,h){$('mt').textContent=t;$('mb').innerHTML=h;if(!$('dg').open)$('dg').showModal();$('dg').scrollTop=0}
+$('x').onclick=()=>$('dg').close();
+function greet(){const u=get('miad_user',null),am=new Date().getHours()<12;$('hi').textContent=(am?'صباح الخير':'مساء الخير')+(u?` ${u.g=='f'?'أختي المسلمة':'أخي المسلم'} ${u.n}`:'');$('ub').textContent=u?'خروج':'دخول'}
+$('ub').onclick=()=>{if(get('miad_user',null)){put('miad_user',null);return greet()}
+show('الدخول',`<input id="un" class="w" placeholder="اسمك (اختياري)"><input id="ue" type="email" class="w" placeholder="بريدك (اختياري، يُحفظ في جهازك فقط)"><select id="ug" class="w"><option value="m">أخ</option><option value="f">أخت</option></select><button id="go" class="a w">دخول مجاني</button>`);
+$('go').onclick=()=>{put('miad_user',{n:$('un').value.trim(),e:$('ue').value,g:$('ug').value});$('dg').close();greet()}};greet();
+const CAP=['ابدأ يومك بذكر الله.','صلاتك أول مواعيدك.','قليل دائم خير من كثير منقطع.','الكلمة الطيبة صدقة.','اقرأ ولو صفحة من القرآن اليوم.','صل رحمك اليوم ولو برسالة.','لا تؤجل توبة، ولا تعجل غضباً.','اجعل لك ورداً من القرآن لا تتركه.','أذكار الصباح والمساء حصنك.','من صلى الفجر فليحمد الله على نعمة البداية.','أنفق شيئاً اليوم ولو قليلاً.','ادعُ لوالديك في سجودك.','قل «أستغفر الله» مئة مرة.','صلِّ على النبي ﷺ عشراً الآن.','عاون محتاجاً ولو بكلمة.','صلة الرحم تزيد في العمر.','اجعل بينك وبين الحرام خطوة.','سامح من ظلمك تكن رابحاً.','حافظ على الصلوات في وقتها.','تفكر ساعة خير من قيام ليلة.','اقرأ حديثاً واحداً اليوم واعمل به.','لا تحقر من المعروف شيئاً.','اتصل بمن غاب عنك.','جدد نيتك قبل أن تبدأ.'];
+const capIdx=d=>((Math.floor(d.getTime()/3600000)%CAP.length)+CAP.length)%CAP.length;
+function paintTip(fade){const el=$('cap'),next=CAP[capIdx(new Date())];if(el.textContent===next){el.style.opacity=1;return}if(fade){el.style.opacity=0;setTimeout(()=>{el.textContent=next;el.style.opacity=1},450)}else{el.textContent=next}}
+paintTip(false);setInterval(()=>paintTip(true),20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintTip(true)});
+const TH={sage:'أخضر مريمي',sky:'أزرق سماوي',beige:'بيج دافئ',royal:'بنفسجي',night:'ليلي',gold:'أخضر وذهبي'};
+$('th').innerHTML=Object.entries(TH).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const theme=t=>{document.documentElement.dataset.t=t;$('th').value=t;put('miad_theme',t)};theme(get('miad_theme','sage'));$('th').onchange=e=>theme(e.target.value);
+$('date').textContent=new Intl.DateTimeFormat('ar-SD',{dateStyle:'full'}).format(new Date())+' • '+new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{dateStyle:'long'}).format(new Date());
+const PK=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'],PN=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+function prayers(t){const n=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Khartoum',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());let i=PK.findIndex((k,j)=>j!=1&&t[k]>n);if(i<0)i=0;$('pr').innerHTML=PK.map((k,j)=>`<div class="${i==j?'a':''}">${PN[j]}<br><b>${t[k].slice(0,5)}</b></div>`).join('')}
+const CITIES={'الخرطوم':[15.5007,32.5599],'أم درمان':[15.6445,32.4777],'بحري':[15.636,32.52],'الأبيض':[13.1846,30.2167],'بورتسودان':[19.6158,37.2164],'ودمدني':[14.4012,33.5199],'عطبرة':[17.7022,33.9864],'كسلا':[15.4509,36.4],'نيالا':[12.049,24.8807],'الفاشر':[13.6279,25.3494],'دنقلا':[19.1667,30.4833],'القضارف':[14.0333,35.3833],'سنار':[13.15,33.6],'الدمازين':[11.7833,34.3667],'الجنينة':[13.45,22.45]};
+const PMETHOD=5; // الهيئة المصرية العامة للمساحة — طريقة السودان المعتمدة
+$('city').innerHTML=Object.keys(CITIES).map(c=>`<option value="${c}">${c}</option>`).join('');
+function loadPrayers(){
+  const c=get('miad_city','الخرطوم'),city=CITIES[c]?c:'الخرطوم';
+  $('city').value=city;$('ptitle').textContent='مواقيت '+city;
+  const [la,lo]=CITIES[city],d=new Date(),
+        ds=String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();
+  $('pr').textContent='جارٍ تحميل المواقيت...';
+  fetch(`https://api.aladhan.com/v1/timings/${ds}?latitude=${la}&longitude=${lo}&method=${PMETHOD}&school=0`,{cache:'no-store'})
+    .then(r=>r.json()).then(d=>prayers(d.data.timings))
+    .catch(()=>{$('pr').textContent='المواقيت تحتاج إلى اتصال بالإنترنت'});
+}
+$('city').onchange=()=>{put('miad_city',$('city').value);loadPrayers()};
+loadPrayers();
+const SU='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+$('su').innerHTML=SU.map((s,i)=>`<option value="${i+1}">${i+1}. ${s}</option>`).join('');
+$('rc').innerHTML='<option value="yasser">ياسر الدوسري</option><option value="alzain">الزين محمد أحمد</option><option value="minsh">محمد صديق المنشاوي</option>';
+const R_SERVERS={
+  yasser:['https://server11.mp3quran.net/yasser/','https://cdn.islamic.network/quran/audio-surah/128/ar.yasseraldossari/'],
+  alzain:['https://server9.mp3quran.net/alzain/','https://download.quranicaudio.com/quran/alzain_mohammad_ahmad/'],
+  minsh:['https://server10.mp3quran.net/minsh/','https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/']
+};
+let srvIdx=0;
+const audio=(auto=false)=>{
+  srvIdx=0;
+  const k=$('rc').value,n=$('su').value.padStart(3,'0'),u=R_SERVERS[k][0]+n+'.mp3';
+  $('au').src=u;
+  $('as').textContent='جاهز للتشغيل • سورة '+SU[+$('su').value-1];
+  if(auto){$('au').play().then(()=>{$('as').textContent='جاري التشغيل الآن...'}).catch(()=>{$('as').textContent='اضغط زر التشغيل ▶ داخل المشغل بالأسفل'})}
+};
+$('au').onerror=()=>{
+  const k=$('rc').value,list=R_SERVERS[k];
+  if(srvIdx<list.length-1){
+    srvIdx++;
+    const num=(k=='yasser'&&srvIdx==1)?+$('su').value:$('su').value.padStart(3,'0');
+    $('au').src=list[srvIdx]+num+'.mp3';
+    $('as').textContent='تم التحويل تلقائياً للسيرفر الاحتياطي...';
+    $('au').play().catch(()=>{});
+  }else{
+    $('as').textContent='تعذر تشغيل الصوت، تأكد من اتصال الإنترنت.';
+  }
+};
+$('au').onplaying=()=>{$('as').textContent='جاري تشغيل سورة '+SU[+$('su').value-1]};
+audio(false);
+$('rc').onchange=()=>audio(true);
+$('su').onchange=()=>{audio(true);$('qt').textContent=''};
+$('pl').onclick=()=>audio(true);
+const POD_INFO={
+  pJ0auP7dbcY:'ياسر الحزيمي — بودكاست فنجان',
+  Pfj4niPP0DY:'د. نايف بن نهار — بودكاست بدون ورق',
+  ZWraKKwNfpE:'د. أحمد العربي — بودكاست بدون ورق'
+};
+let podMode='audio';
+function updatePodMeta(){
+  const id=$('podSelect').value;
+  $('podDesc').textContent=POD_INFO[id]||'';
+  $('podLink').href='https://www.youtube.com/watch?v='+id;
+}
+function playPod(mode){
+  podMode=mode||podMode;
+  const id=$('podSelect').value,box=$('podPlayer'),frame=$('podFrame');
+  updatePodMeta();
+  box.style.display='block';
+  if(podMode==='audio'){
+    frame.height='80';
+    frame.src=`https://www.youtube.com/embed/${id}?autoplay=1&controls=1&modestbranding=1`;
+    $('podAudio').classList.add('a');
+    $('podVideo').classList.remove('a');
+    $('podStatus').textContent='🎧 جاري التشغيل في وضع الصوت...';
+  }else{
+    frame.height='220';
+    frame.src=`https://www.youtube.com/embed/${id}?autoplay=1&controls=1&rel=0`;
+    $('podVideo').classList.add('a');
+    $('podAudio').classList.remove('a');
+    $('podStatus').textContent='🎬 جاري التشغيل في وضع الفيديو...';
+  }
+}
+$('podSelect').onchange=()=>{updatePodMeta();if($('podPlayer').style.display==='block')playPod(podMode);};
+$('podAudio').onclick=()=>playPod('audio');
+$('podVideo').onclick=()=>playPod('video');
+const api=p=>fetch(`https://api.alquran.cloud/v1/${p}/quran-uthmani`).then(r=>r.json()).then(d=>d.data),join=s=>s.ayahs.map(a=>`${a.text} ﴿${a.numberInSurah}﴾`).join(' ');
+$('rd').onclick=()=>{const n=$('su').value;$('qt').textContent='جارٍ التحميل...';api('surah/'+n).then(d=>{if($('su').value==n)$('qt').textContent=join(d)}).catch(()=>$('qt').textContent='تحتاج إلى اتصال بالإنترنت')};
+let TC=get('miad_tasbih',{});
+const tPaint=()=>$('tb').textContent=(TC[$('dk').value]||0)+' • اضغط للتسبيح';
+$('tb').onclick=()=>{TC[$('dk').value]=(TC[$('dk').value]||0)+1;put('miad_tasbih',TC);tPaint()};
+$('tr').onclick=()=>{TC[$('dk').value]=0;put('miad_tasbih',TC);tPaint()};
+$('dk').onchange=tPaint;tPaint();
+let T=get('miad_tasks',[]);const tasks=()=>{put('miad_tasks',T);$('tl').innerHTML=T.map((t,i)=>box(`${esc(t.t)} ${esc(t.m)} <button data-i="${i}">✕</button>`)).join('')};tasks();
+$('tl').onclick=e=>{if(e.target.dataset.i){T.splice(+e.target.dataset.i,1);tasks()}};$('tf').onsubmit=e=>{e.preventDefault();T.unshift({t:$('tt').value,m:$('tm').value});e.target.reset();tasks()};
+const pairs=a=>a.map(x=>{const[n,t]=x.split('|');return box(`<b>${n}</b><br>${t}`)}).join('');
+function adhkar(m){show(m=='ص'?'أذكار الصباح':'أذكار المساء','<div class="box" id="q">جارٍ تحميل آية الكرسي والمعوذات...</div>'+ADHKAR.filter(a=>!a[2]||a[2]==m).map(a=>box(`${a[0]}<br><button class="a" onclick="if(+this.textContent)this.textContent--">${a[1]}</button>`)).join(''));
+Promise.all([api('ayah/2:255'),api('surah/112'),api('surah/113'),api('surah/114')]).then(([k,...s])=>{if($('q'))$('q').innerHTML=`<p>${k.text}</p>`+s.map(x=>`<p>${join(x)}</p>`).join('')+'<small>آية الكرسي مرة، والسور الثلاث ثلاث مرات</small>'}).catch(()=>{if($('q'))$('q').textContent='اقرأ آية الكرسي مرة، والإخلاص والمعوذتين ثلاث مرات'})}
+let Q=[],qi=0,sc=0;
+function round(){const used=new Set(),o=[...BASE];while(o.length<100){const i=Math.random()*113|0,k=Math.random()*3|0;if(used.has(k+'-'+i))continue;used.add(k+'-'+i);const w=mix(SU.filter((_,j)=>j!=i&&j!=i+1)).slice(0,2);
+o.push(k==0?[`ما السورة التي تأتي بعد سورة ${SU[i]}؟`,SU[i+1],...w]:k==1?[`ما السورة رقم ${i+1} في المصحف؟`,SU[i],...w]:[`ما رقم سورة ${SU[i]} في المصحف؟`,''+(i+1),''+(i+2),''+(i+4)])}Q=mix(o);qi=sc=0}
+function quiz(){if(!Q.length)round();if(qi>=Q.length){show('النتيجة النهائية',box(`<h2>${sc} من ${Q.length}</h2>`)+'<button id="nw" class="a w">جولة جديدة</button>');$('nw').onclick=()=>{round();quiz()};return}
+const[q,r,...w]=Q[qi];show(`سؤال ${qi+1} من ${Q.length} • النتيجة ${sc}`,`<p><b>${q}</b></p>`+mix([r,...w]).map(x=>`<button class="o w">${x}</button>`).join(''));
+const all=[...document.querySelectorAll('.o')];all.forEach(b=>b.onclick=()=>{if(b.textContent==r)sc++;else b.classList.add('no');all.forEach(x=>{x.disabled=true;if(x.textContent==r)x.classList.add('ok')});$('mt').textContent=`سؤال ${qi+1} من ${Q.length} • النتيجة ${sc}`;$('mb').insertAdjacentHTML('beforeend','<button id="nx" class="a w">التالي</button>');$('nx').onclick=()=>{qi++;quiz()}})}
+[['أذكار الصباح',()=>adhkar('ص')],['أذكار المساء',()=>adhkar('م')],['الأحاديث',()=>show('من صحيحي البخاري ومسلم',HADITH.map(h=>{const[t,s]=h.split('|');return box(`«${t}»<br><small>${s}</small>`)}).join(''))],['الأنبياء والقصص',()=>show('قصص الأنبياء وقصص إسلامية',pairs(PROPHETS))],['الصحابة',()=>show('قصص الصحابة',pairs(SAHABA))],['أقوال الصحابة',()=>show('أقوال مأثورة',pairs(SAYINGS))],['أدعية',()=>show('أدعية للشباب',YOUTH_DUAS.map(box).join(''))],['الأركان',()=>show('أركان الإسلام والإيمان والصلاة',pairs(['أركان الإسلام|الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع.','أركان الإيمان|الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.','أركان الصلاة|القيام مع القدرة، وتكبيرة الإحرام، وقراءة الفاتحة، والركوع، والرفع منه، والسجود، والرفع منه، والجلوس بين السجدتين، والطمأنينة، والتشهد الأخير وجلوسه، والصلاة على النبي ﷺ، والتسليم، والترتيب.']))],['مسابقة 100 سؤال',quiz]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;$('cards').append(b)});
+$('rm').onclick=async()=>{if(!window.Notification)return alert('متصفحك لا يدعم التنبيهات');if(await Notification.requestPermission()=='granted'){put('miad_rm',1);$('rm').textContent='التذكير مفعّل ما دامت الصفحة مفتوحة'}};
+setInterval(()=>{const d=new Date(),h=d.getHours(),k=d.toDateString()+h;if(get('miad_rm',0)&&(h==6||h==17)&&get('miad_last','')!=k&&window.Notification&&Notification.permission=='granted'){put('miad_last',k);try{new Notification('ميعاد',{body:h==6?'وقت أذكار الصباح':'وقت أذكار المساء'})}catch{}}},30000);
+function downloadFile(name,content,type='text/plain;charset=utf-8'){
+  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('dlHtml').onclick=()=>{
+  const fullHtml='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  downloadFile('index.html',fullHtml,'text/html;charset=utf-8');
+};
+$('dlCss').onclick=()=>{
+  const styleEl=document.querySelector('style');
+  const cssContent=styleEl?styleEl.textContent.trim():'';
+  downloadFile('miad_style.css',cssContent,'text/css;charset=utf-8');
+};
+$('dlJs').onclick=()=>{
+  const scripts=document.querySelectorAll('script');
+  const jsContent=scripts.length?scripts[scripts.length-1].textContent.trim():'';
+  downloadFile('miad_app.js',jsContent,'application/javascript;charset=utf-8');
+};
+$('dlManifest').onclick=()=>{
+  const manifest={
+    name:'ميعاد | وقتك وأذكارك بهدوء',
+    short_name:'ميعاد',
+    start_url:'./index.html',
+    display:'standalone',
+    background_color:'#f4f6f3',
+    theme_color:'#4f775d',
+    dir:'rtl',
+    lang:'ar'
+  };
+  downloadFile('manifest.json',JSON.stringify(manifest,null,2),'application/json;charset=utf-8');
+};
+$('dlGuide').onclick=()=>{
+  show('طريقة تثبيت ميعاد كتطبيق',
+    box('<b>1. كـ تطبيق على الهاتف (بدون برامج):</b><br>ارفع ملف <code>index.html</code> على Netlify Drop ثم افتح الرابط في جوجل كروم واضغط النقاط الثلاث <b>⋮</b> ← <b>إضافة إلى الشاشة الرئيسية</b>.')+
+    box('<b>2. كملف APK للأندرويد:</b><br>بعد رفع الملف والحصول على رابط، ضع الرابط في <b>PWABuilder.com</b> أو <b>WebIntoApp.com</b> وحمّل ملف APK.')+
+    box('<b>3. تشغيل مباشر بدون نت:</b><br>اضغط زر «تنزيل الموقع (HTML)» ثم افتح الملف المحفوظ في جوجل كروم في أي وقت.')
+  );
+};
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>

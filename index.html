@@ -42,17 +42,6 @@ dialog{width:min(95vw,680px);max-height:88vh;border:0;border-radius:18px;padding
 <section><h3>المسبحة</h3><select id="dk"><option>سبحان الله وبحمده</option><option>الحمد لله</option><option>أستغفر الله العظيم</option><option>لا إله إلا الله</option></select><button id="tb" class="a w">0</button><button id="tr">تصفير</button></section>
 <section><h3>المهام والمواعيد</h3><form id="tf"><input id="tt" required placeholder="موعد أو مهمة"> <input id="tm" type="time"> <button class="a">إضافة</button></form><div id="tl"></div></section>
 <section><button id="rm" class="w">فعّل تذكير أذكار الصباح والمساء</button></section>
-<section id="dl-sec">
-  <h3>تنزيل وحفظ «ميعاد»</h3>
-  <small style="display:block;margin-bottom:8px;opacity:.8">يمكنك تنزيل الموقع كملف جاهز على جهازك أو حفظ ملفات المشروع:</small>
-  <div class="g">
-    <button id="dlHtml" class="a">⬇ تنزيل الموقع<br><small>(HTML)</small></button>
-    <button id="dlCss">⬇ تنزيل التنسيق<br><small>(CSS)</small></button>
-    <button id="dlJs">⬇ تنزيل الجافا<br><small>(JS)</small></button>
-    <button id="dlManifest">⬇ ملف التطبيق<br><small>(manifest.json)</small></button>
-    <button id="dlGuide" style="grid-column:span 2">📱 طريقة التثبيت<br><small>(APK / هاتف)</small></button>
-  </div>
-</section>
 <section id="pod-sec">
   <h3>🎙️ البودكاست المختار</h3>
   <select id="podCh" class="w" aria-label="تصفية حسب القناة" style="margin-bottom:8px"></select>
@@ -454,44 +443,5 @@ const all=[...document.querySelectorAll('.o')];all.forEach(b=>b.onclick=()=>{if(
 [['أذكار الصباح',()=>adhkar('ص')],['أذكار المساء',()=>adhkar('م')],['الأحاديث',()=>show('من صحيحي البخاري ومسلم',HADITH.map(h=>{const[t,s]=h.split('|');return box(`«${t}»<br><small>${s}</small>`)}).join(''))],['الأنبياء والقصص',()=>show('قصص الأنبياء وقصص إسلامية',pairs(PROPHETS))],['الصحابة',()=>show('قصص الصحابة',pairs(SAHABA))],['أقوال الصحابة',()=>show('أقوال مأثورة',pairs(SAYINGS))],['أدعية',()=>show('أدعية للشباب',YOUTH_DUAS.map(box).join(''))],['الأركان',()=>show('أركان الإسلام والإيمان والصلاة',pairs(['أركان الإسلام|الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع.','أركان الإيمان|الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.','أركان الصلاة|القيام مع القدرة، وتكبيرة الإحرام، وقراءة الفاتحة، والركوع، والرفع منه، والسجود، والرفع منه، والجلوس بين السجدتين، والطمأنينة، والتشهد الأخير وجلوسه، والصلاة على النبي ﷺ، والتسليم، والترتيب.']))],['مسابقة 100 سؤال',quiz]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;$('cards').append(b)});
 $('rm').onclick=async()=>{if(!window.Notification)return alert('متصفحك لا يدعم التنبيهات');if(await Notification.requestPermission()=='granted'){put('miad_rm',1);$('rm').textContent='التذكير مفعّل ما دامت الصفحة مفتوحة'}};
 setInterval(()=>{const d=new Date(),h=d.getHours(),k=d.toDateString()+h;if(get('miad_rm',0)&&(h==6||h==17)&&get('miad_last','')!=k&&window.Notification&&Notification.permission=='granted'){put('miad_last',k);try{new Notification('ميعاد',{body:h==6?'وقت أذكار الصباح':'وقت أذكار المساء'})}catch{}}},30000);
-function downloadFile(name,content,type='text/plain;charset=utf-8'){
-  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-$('dlHtml').onclick=()=>{
-  const fullHtml='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-  downloadFile('index.html',fullHtml,'text/html;charset=utf-8');
-};
-$('dlCss').onclick=()=>{
-  const styleEl=document.querySelector('style');
-  const cssContent=styleEl?styleEl.textContent.trim():'';
-  downloadFile('miad_style.css',cssContent,'text/css;charset=utf-8');
-};
-$('dlJs').onclick=()=>{
-  const scripts=document.querySelectorAll('script');
-  const jsContent=scripts.length?scripts[scripts.length-1].textContent.trim():'';
-  downloadFile('miad_app.js',jsContent,'application/javascript;charset=utf-8');
-};
-$('dlManifest').onclick=()=>{
-  const manifest={
-    name:'ميعاد | وقتك وأذكارك بهدوء',
-    short_name:'ميعاد',
-    start_url:'./index.html',
-    display:'standalone',
-    background_color:'#f4f6f3',
-    theme_color:'#4f775d',
-    dir:'rtl',
-    lang:'ar'
-  };
-  downloadFile('manifest.json',JSON.stringify(manifest,null,2),'application/json;charset=utf-8');
-};
-$('dlGuide').onclick=()=>{
-  show('طريقة تثبيت ميعاد كتطبيق',
-    box('<b>1. كـ تطبيق على الهاتف (بدون برامج):</b><br>ارفع ملف <code>index.html</code> على Netlify Drop ثم افتح الرابط في جوجل كروم واضغط النقاط الثلاث <b>⋮</b> ← <b>إضافة إلى الشاشة الرئيسية</b>.')+
-    box('<b>2. كملف APK للأندرويد:</b><br>بعد رفع الملف والحصول على رابط، ضع الرابط في <b>PWABuilder.com</b> أو <b>WebIntoApp.com</b> وحمّل ملف APK.')+
-    box('<b>3. تشغيل مباشر بدون نت:</b><br>اضغط زر «تنزيل الموقع (HTML)» ثم افتح الملف المحفوظ في جوجل كروم في أي وقت.')
-  );
-};
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>

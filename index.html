@@ -25,6 +25,13 @@ h2,h3{margin:0 0 8px}audio{width:100%;margin-top:8px}#qt{font-size:1.5rem;line-h
 dialog{width:min(95vw,680px);max-height:88vh;border:0;border-radius:18px;padding:14px;background:var(--bg);color:var(--text)}
 .ok{background:#2e7d4f!important;color:#fff}.no{background:#b3413b!important;color:#fff}
 #cap{transition:opacity .45s ease}
+.podl{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:6px;display:flex;flex-direction:column;gap:4px}
+.ep{display:flex;gap:8px;align-items:center;width:100%;text-align:right;background:var(--card);border:1px solid transparent;border-radius:10px;padding:6px;font-weight:400;line-height:1.35;min-height:0}
+.ep.on{border-color:var(--acc)}
+.ep img{width:72px;height:41px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:var(--soft)}
+.ep span{flex:1;min-width:0}
+.ep b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:.9rem}
+.ep small{display:block;opacity:.7;font-size:.72rem;margin-top:2px}
 </style></head><body>
 <header><div><h2>🕌 ميعاد</h2><small>وقتك، أذكارك، ومواعيدك بهدوء</small></div><div><button id="ub">دخول</button> <select id="th" aria-label="الألوان"></select></div></header>
 <main>
@@ -48,12 +55,9 @@ dialog{width:min(95vw,680px);max-height:88vh;border:0;border-radius:18px;padding
 </section>
 <section id="pod-sec">
   <h3>🎙️ البودكاست المختار</h3>
-  <select id="podSelect" class="w" style="margin-bottom:8px">
-    <option value="pJ0auP7dbcY">كيف تنجح العلاقات — ياسر الحزيمي (فنجان)</option>
-    <option value="Pfj4niPP0DY">كيف يمكن فهمك للقرآن أن يغيّر حياتك بالكامل؟ — د. نايف بن نهار (بدون ورق)</option>
-    <option value="ZWraKKwNfpE">كيف نصل إلى القلب السليم؟ — د. أحمد العربي (بدون ورق)</option>
-  </select>
-  <small id="podDesc" style="display:block;margin-bottom:8px;opacity:.8">ياسر الحزيمي — بودكاست فنجان</small>
+  <select id="podCh" class="w" aria-label="تصفية حسب القناة" style="margin-bottom:8px"></select>
+  <div id="podList" class="podl"></div>
+  <small id="podDesc" style="display:block;margin:8px 0;opacity:.8"></small>
   <div class="g" style="grid-template-columns:1fr 1fr">
     <button id="podAudio" class="a">🎧 تشغيل صوتي</button>
     <button id="podVideo">🎬 تشغيل فيديو</button>
@@ -320,11 +324,20 @@ $('city').onchange=()=>{put('miad_city',$('city').value);loadPrayers()};
 loadPrayers();
 const SU='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
 $('su').innerHTML=SU.map((s,i)=>`<option value="${i+1}">${i+1}. ${s}</option>`).join('');
-$('rc').innerHTML='<option value="yasser">ياسر الدوسري</option><option value="alzain">الزين محمد أحمد</option><option value="minsh">محمد صديق المنشاوي</option>';
+$('rc').innerHTML=[['basit','عبد الباسط عبد الصمد'],['minsh','محمد صديق المنشاوي'],['husary','محمود خليل الحصري'],['afasy','مشاري راشد العفاسي'],['sudais','عبد الرحمن السديس'],['shuraim','سعود الشريم'],['muaiqly','ماهر المعيقلي'],['ghamdi','سعد الغامدي'],['ajmi','أحمد العجمي'],['dosari','ياسر الدوسري'],['sobhi','إسلام صبحي'],['noreen','نورين محمد صديق']].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 const R_SERVERS={
-  yasser:['https://server11.mp3quran.net/yasser/','https://cdn.islamic.network/quran/audio-surah/128/ar.yasseraldossari/'],
-  alzain:['https://server9.mp3quran.net/alzain/','https://download.quranicaudio.com/quran/alzain_mohammad_ahmad/'],
-  minsh:['https://server10.mp3quran.net/minsh/','https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/']
+  basit:['https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/'],
+  minsh:['https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'],
+  husary:['https://cdn.mp3quran.net/audio/mahmoud-husary/r1/'],
+  afasy:['https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'],
+  sudais:['https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/'],
+  shuraim:['https://cdn.mp3quran.net/audio/saud-shuraim/r1/'],
+  muaiqly:['https://cdn.mp3quran.net/audio/maher-muaiqly/r1/'],
+  ghamdi:['https://cdn.mp3quran.net/audio/saad-ghamdi/r1/'],
+  ajmi:['https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/'],
+  dosari:['https://cdn.mp3quran.net/audio/yasser-dosari/r1/'],
+  sobhi:['https://cdn.mp3quran.net/audio/islam-sobhi/r1/'],
+  noreen:['https://cdn.mp3quran.net/audio/noreen-siddiq/r1/']
 };
 let srvIdx=0;
 const audio=(auto=false)=>{
@@ -338,7 +351,7 @@ $('au').onerror=()=>{
   const k=$('rc').value,list=R_SERVERS[k];
   if(srvIdx<list.length-1){
     srvIdx++;
-    const num=(k=='yasser'&&srvIdx==1)?+$('su').value:$('su').value.padStart(3,'0');
+    const num=$('su').value.padStart(3,'0');
     $('au').src=list[srvIdx]+num+'.mp3';
     $('as').textContent='تم التحويل تلقائياً للسيرفر الاحتياطي...';
     $('au').play().catch(()=>{});
@@ -351,39 +364,75 @@ audio(false);
 $('rc').onchange=()=>audio(true);
 $('su').onchange=()=>{audio(true);$('qt').textContent=''};
 $('pl').onclick=()=>audio(true);
-const POD_INFO={
-  pJ0auP7dbcY:'ياسر الحزيمي — بودكاست فنجان',
-  Pfj4niPP0DY:'د. نايف بن نهار — بودكاست بدون ورق',
-  ZWraKKwNfpE:'د. أحمد العربي — بودكاست بدون ورق'
-};
-let podMode='audio';
-function updatePodMeta(){
-  const id=$('podSelect').value;
-  $('podDesc').textContent=POD_INFO[id]||'';
-  $('podLink').href='https://www.youtube.com/watch?v='+id;
+const EP=[
+ {id:"Zy_vOjKjcWA",t:"إعادة اكتشاف الصلاة | بودكاست فنجان",c:"إذاعة ثمانية",d:"1:39:42"},
+ {id:"hnPVEa6Cweo",t:"كيف ضيّع المسلمون الأندلس | بودكاست فنجان",c:"إذاعة ثمانية",d:"2:52:25"},
+ {id:"7s7guGbssJY",t:"هل دمرت الرأسمالية الأسرة | بودكاست مربع",c:"إذاعة ثمانية",d:"1:42:38"},
+ {id:"2TAyDB4h0zc",t:"ماذا يفقد الإنسان بسبب الصدمات النفسية | بودكاست مربع",c:"إذاعة ثمانية",d:"1:20:48"},
+ {id:"DQSjaNH2kds",t:"كيف نتحقق من صحة الأحاديث النبوية | بودكاست مربع",c:"إذاعة ثمانية",d:"3:13:32"},
+ {id:"oP4e7a2keKc",t:"العزلة والشهرة والحزن مع عائض القرني | بودكاست فنجان",c:"إذاعة ثمانية",d:"3:12:42"},
+ {id:"pJ0auP7dbcY",t:"كيف تنجح العلاقات مع ياسر الحزيمي | بودكاست فنجان",c:"إذاعة ثمانية",d:"3:03:08"},
+ {id:"Ggq2-z6bsyc",t:"كيف أصبحنا جيلًا هشًّا نفسيًا | بودكاست فنجان",c:"إذاعة ثمانية",d:"1:39:47"},
+ {id:"x-Hh9gx1xmc",t:"مركزية العلاقة مع الله | ياسر الحزيمي | بودكاست بدون ورق",c:"بودكاست بدون ورق",d:"3:34:07"},
+ {id:"ZWraKKwNfpE",t:"كيف نصل إلى القلب السليم؟ | د.أحمد العربي | بودكاست بدون ورق",c:"بودكاست بدون ورق",d:"1:40:43"},
+ {id:"Pfj4niPP0DY",t:"كيف يمكن فهمك للقرآن أن يغيّر حياتك بالكامل؟ | د. نايف بن نهار | بودكاست بدون ورق",c:"بودكاست بدون ورق",d:"2:59:33"},
+ {id:"vBfIhYgpk7s",t:"كيف تربي طفلك ليكون واثقًا وسعيدًا؟ وما أساس التربية الصحيحة؟ | د. آلاء نصيف | بودكاست بدون ورق",c:"بودكاست بدون ورق",d:"2:53:07"},
+ {id:"_57DQt0CP48",t:"كيف نبني زواجاً مستقراً | د.جاسم محمد المطوع | 130",c:"بودكاست بدون ورق",d:"2:34:31"},
+ {id:"QqIV0fsK2uw",t:"الحرية: بين الاسلام والليبرالية | بدون ورق 120 | د.نايف بن نهار",c:"بودكاست بدون ورق",d:"1:53:53"},
+ {id:"lAxcOeXXyPQ",t:"اضاءات دينية: جلسة استفهام (1/2) | بدون ورق 116 | الشيخ د.عثمان محمد الخميس",c:"بودكاست بدون ورق",d:"2:00:40"},
+ {id:"mIBb4gJll84",t:"دين و طين - كيف تكون إنسان غير عادي ؟ 🤔",c:"الغافري QQQ",d:"1:01:59"},
+ {id:"5-WnZLby-Wk",t:"ايش المشكلة في التوبة ؟ 🤔 | دين و طين",c:"الغافري QQQ",d:"54:00"},
+ {id:"Vl59NJLihUo",t:"دين و طين - رحلة واقعية إلى الجنة والنار !",c:"الغافري QQQ",d:"1:11:07"},
+ {id:"q5s4rrUtw_Y",t:"دين و طين - أسرار نجاح الزواج ❤️",c:"الغافري QQQ",d:"52:45"},
+ {id:"YRKjV7JHJR8",t:"دين و طين - خطط ذكية في التربية 👌🏼",c:"الغافري QQQ",d:"1:03:17"},
+ {id:"6yWlIl2SNZk",t:"إختيار الشريك المناسب مع دكتور معاذ شرفي #حكاوينا_السمحة #بودكاست #ثمانية #عبداللطيف_عثمان",c:"حكاوينا السمحة",d:"45:49"},
+ {id:"uLVT2Fuhsjc",t:"هل الحب نعمة أم نقمة ؟ مع دكتور معاذ شرفي أخصائي الصحة النفسية وخبير إدارة الحروب #حكاوينا_السمحة",c:"حكاوينا السمحة",d:"37:08"},
+ {id:"c_-BMewIn0o",t:"الصحة النفسية سلوك مع دكتور معاذ شرفي #حكاوينا_السمحة",c:"حكاوينا السمحة",d:"1:29:23"},
+ {id:"_LamsT4asMA",t:"لا تضيع عمرك في التفاهات ! | كيف تستثمر وقتك قبل فوات الأوان ؟ || الشيخ علاء جابر",c:"BASMAH PODCAST",d:"19:22"},
+ {id:"oaNIipm69ck",t:"هل تقلق كثيرًا بشأن رزقك ؟ إليك أسرار الحصول على الرزق وزيادته || د. عبد الرحمن الحرمي",c:"BASMAH PODCAST",d:"1:18:56"},
+ {id:"eyrnbgH9HKk",t:"فقه الابتلاء وحكمة المنع | بودكاست بترولي",c:"إذاعة مختلف",d:"2:06:58"},
+ {id:"s4cm1p9Wua4",t:"لماذا لا يتغير قلبك رغم أنك تقرأ القرآن | بودكاست أروقة",c:"إذاعة مختلف",d:"1:17:43"},
+ {id:"5Q2fn5mq1rM",t:"ابنك لا يسمعك… لأن رصيدك عنده صفر | د. خليل الزيود - تخيل بودكاست",c:"Takhayaal - تخيل",d:"2:24:59"},
+ {id:"qG1aRVlNC0Y",t:"هل نربي أطفال نرجسيين دون أن نعرف؟ خليل الزيود - تخيل بودكاست",c:"Takhayaal - تخيل",d:"2:30:44"},
+ {id:"oRZfDIy_nZE",t:"كيف تكون أكثر وعيًا بذاتك؟ | بودكاست الهنوف",c:"وثبة",d:"1:17:22"},
+ {id:"Ecd30uKL_WM",t:"كيف تسيطر على أفكارك | بودكاست الهنوف",c:"وثبة",d:"1:22:00"},
+ {id:"8NnJOff2w3E",t:"السعادة رغم الإبتلاء والتعب من الحياة | د. عبدالرحمن الحرمي | بودكاست روايتهم",c:"بودكاست روايتهم",d:"1:53:28"},
+ {id:"am6jfmu7E_M",t:"القضاء و القدر : بين الإيمان و العمل  | د.عبدالرحمن الحرمي",c:"محفوف",d:"2:29:33"},
+ {id:"f5tyHxVZehQ",t:"أسرار الرّزق.. | إن أردت الرزق لاتترك هذا أبدا... | نو🌙كاست | د.عبد الرحمن الحرمي",c:"NOORCAST | نوركاست",d:"1:18:56"}
+];
+const POD_CH=[...new Set(EP.map(e=>e.c))],POD_BY={};EP.forEach(e=>POD_BY[e.id]=e);
+$('podCh').innerHTML='<option value="">\u0643\u0644 \u0627\u0644\u0642\u0646\u0648\u0627\u062a ('+EP.length+')</option>'+POD_CH.map(c=>`<option value="${esc(c)}">${esc(c)} (${EP.filter(e=>e.c===c).length})</option>`).join('');
+let podId='pJ0auP7dbcY',podMode='audio';
+function podPaint(){
+  const ch=$('podCh').value,list=EP.filter(e=>!ch||e.c===ch),cur=POD_BY[podId];
+  $('podList').innerHTML=list.map(e=>`<button class="ep${e.id===podId?' on':''}" data-id="${e.id}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${e.id}/mqdefault.jpg" onerror="this.style.visibility='hidden'"><span><b>${esc(e.t)}</b><small>${esc(e.c)} \u2022 ${e.d}</small></span></button>`).join('');
+  $('podDesc').textContent=cur?cur.t+' \u2014 '+cur.c+' \u2022 '+cur.d:'';
+  $('podLink').href='https://www.youtube.com/watch?v='+podId;
 }
 function playPod(mode){
   podMode=mode||podMode;
-  const id=$('podSelect').value,box=$('podPlayer'),frame=$('podFrame');
-  updatePodMeta();
+  const box=$('podPlayer'),frame=$('podFrame');
+  podPaint();
   box.style.display='block';
   if(podMode==='audio'){
     frame.height='80';
-    frame.src=`https://www.youtube.com/embed/${id}?autoplay=1&controls=1&modestbranding=1`;
+    frame.src=`https://www.youtube.com/embed/${podId}?autoplay=1&controls=1&modestbranding=1`;
     $('podAudio').classList.add('a');
     $('podVideo').classList.remove('a');
-    $('podStatus').textContent='🎧 جاري التشغيل في وضع الصوت...';
+    $('podStatus').textContent='\uD83C\uDFA7 \u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0641\u064a \u0648\u0636\u0639 \u0627\u0644\u0635\u0648\u062a...';
   }else{
     frame.height='220';
-    frame.src=`https://www.youtube.com/embed/${id}?autoplay=1&controls=1&rel=0`;
+    frame.src=`https://www.youtube.com/embed/${podId}?autoplay=1&controls=1&rel=0`;
     $('podVideo').classList.add('a');
     $('podAudio').classList.remove('a');
-    $('podStatus').textContent='🎬 جاري التشغيل في وضع الفيديو...';
+    $('podStatus').textContent='\uD83C\uDFAC \u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0641\u064a \u0648\u0636\u0639 \u0627\u0644\u0641\u064a\u062f\u064a\u0648...';
   }
 }
-$('podSelect').onchange=()=>{updatePodMeta();if($('podPlayer').style.display==='block')playPod(podMode);};
+$('podList').onclick=e=>{const b=e.target.closest('.ep');if(!b)return;podId=b.dataset.id;playPod('video')};
+$('podCh').onchange=podPaint;
 $('podAudio').onclick=()=>playPod('audio');
 $('podVideo').onclick=()=>playPod('video');
+podPaint();
 const api=p=>fetch(`https://api.alquran.cloud/v1/${p}/quran-uthmani`).then(r=>r.json()).then(d=>d.data),join=s=>s.ayahs.map(a=>`${a.text} ﴿${a.numberInSurah}﴾`).join(' ');
 $('rd').onclick=()=>{const n=$('su').value;$('qt').textContent='جارٍ التحميل...';api('surah/'+n).then(d=>{if($('su').value==n)$('qt').textContent=join(d)}).catch(()=>$('qt').textContent='تحتاج إلى اتصال بالإنترنت')};
 let TC=get('miad_tasbih',{});
